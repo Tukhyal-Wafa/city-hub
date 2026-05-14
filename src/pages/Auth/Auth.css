@@ -405,7 +405,7 @@
 .input-wrap input:focus,
 .input-wrap select:focus {
   border-color: rgba(27, 43, 94, 0.45);
-  background: var(--text-primary);
+  background: #f8f9fa;
   box-shadow: 0 0 0 3px rgba(17, 27, 77, 0.08);
 }
 
