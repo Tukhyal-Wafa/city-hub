@@ -1,0 +1,63 @@
+/* CityHub — design tokens (single source for theme) */
+:root {
+  --sidebar-width-expanded: 252px;
+  --sidebar-width-collapsed: 78px;
+
+  --bg: #eef2ff;
+  --bg-alt: #f8f9ff;
+  --surface: #ffffff;
+  --surface-2: #f4f7ff;
+  --surface-3: #e6ecff;
+  --surface-strong: #edf2fb;
+
+  --navy: #112057;
+  --navy-mid: #20386f;
+  --navy-light: #5670c1;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #e0eaff;
+  --accent-glow: rgba(37, 99, 235, 0.18);
+
+  --text-primary: #111f3d;
+  --text-secondary: #4b556a;
+  --text-muted: #6b7280;
+  --text-inverse: #ffffff;
+
+  --border: #d6dfee;
+  --border-light: #e8edf7;
+  --border-focus: #1d4ed8;
+
+  --success: #14b8a6;
+  --success-bg: #d9faf1;
+  --danger: #ef4444;
+  --danger-bg: #fee2e2;
+  --info: #3b82f6;
+  --info-bg: #e0f2fe;
+  --warning: #f59e0b;
+  --warning-bg: #fffbeb;
+  --purple: #8b5cf6;
+  --purple-bg: #f5f3ff;
+
+  --shadow-xs:
+    0 1px 3px rgba(17, 24, 39, 0.05), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 4px 12px rgba(17, 27, 77, 0.08);
+  --shadow-md: 0 8px 28px rgba(17, 27, 77, 0.12);
+  --shadow-lg: 0 16px 42px rgba(17, 27, 77, 0.16);
+  --shadow-xl: 0 24px 72px rgba(17, 27, 77, 0.18);
+  --shadow-navy: 0 10px 36px rgba(17, 27, 77, 0.16);
+  --shadow-soft:
+    0 0 0 1px rgba(255, 255, 255, 0.4), 0 16px 56px rgba(17, 27, 77, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+
+  --primary: #112057;
+  --primary-mid: #20386f;
+  --white: #ffffff;
+  --grey-light: #e7ecf8;
+  --grey-mid: #9ca3af;
+  --grey-text: #52606d;
+}

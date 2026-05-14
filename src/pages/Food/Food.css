@@ -1,0 +1,222 @@
+/* ═══════════════════════════════════════════
+   FOOD PAGE — Dark Dashboard
+   ═══════════════════════════════════════════ */
+.food-page {
+  max-width: 1100px;
+}
+
+.food-search-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid rgba(17, 27, 77, 0.1);
+  border-radius: 11px;
+  padding: 10px 15px;
+  flex: 1;
+  transition: border-color 0.2s;
+}
+.search-bar:focus-within {
+  border-color: rgba(27, 43, 94, 0.35);
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: transparent;
+  min-width: 0;
+}
+.search-bar input::placeholder {
+  color: rgba(27, 43, 94, 0.2);
+}
+
+.sort-select {
+  padding: 9px 13px;
+  border: 1px solid rgba(17, 27, 77, 0.1);
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: var(--surface);
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+}
+
+.cuisine-pills {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.cuisine-pill {
+  padding: 7px 15px;
+  border-radius: 18px;
+  border: 1px solid rgba(17, 27, 77, 0.1);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cuisine-pill.active,
+.cuisine-pill:hover {
+  background: rgba(17, 27, 77, 0.12);
+  color: var(--navy);
+  border-color: rgba(27, 43, 94, 0.25);
+}
+
+.restaurants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 14px;
+}
+
+.restaurant-card {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(17, 27, 77, 0.08);
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.restaurant-card:hover {
+  box-shadow: 0 10px 35px rgba(17, 24, 39, 0.12);
+  transform: translateY(-3px);
+  border-color: rgba(27, 43, 94, 0.2);
+}
+
+.restaurant-img {
+  position: relative;
+  height: 140px;
+}
+.restaurant-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.96);
+}
+.cuisine-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(17, 24, 39, 0.72);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.restaurant-body {
+  padding: 14px;
+}
+.restaurant-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.restaurant-location,
+.restaurant-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.dot {
+  width: 3px;
+  height: 3px;
+  background: rgba(17, 27, 77, 0.35);
+  border-radius: 50%;
+}
+.restaurant-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.restaurant-price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.restaurant-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rest-card-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(17, 24, 39, 0.08);
+  color: var(--text-primary);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.rest-card-call:hover {
+  background: rgba(27, 43, 94, 0.12);
+  color: var(--navy);
+}
+
+.rest-card-order {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.rest-card-order:hover {
+  background: #243570;
+}
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.no-results h3 {
+  font-size: 18px;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}

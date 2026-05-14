@@ -1,0 +1,79 @@
+/* ═══════════════════════════════════════════
+   BOOKING DETAIL — Dark Dashboard
+   ═══════════════════════════════════════════ */
+.booking-detail-page { max-width: 900px; }
+
+.back-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: none; border: none; color: var(--navy);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  margin-bottom: 18px; padding: 0; transition: opacity 0.2s;
+}
+.back-btn:hover { opacity: 0.75; }
+
+.booking-detail-container { display: flex; gap: 18px; align-items: flex-start; }
+.booking-detail-main { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+.booking-detail-header {
+  background: var(--surface); border-radius: 14px; padding: 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid rgba(17,27,77,0.08);
+}
+.booking-provider-info { display: flex; align-items: center; gap: 13px; }
+.booking-provider-info img { width: 60px; height: 60px; border-radius: 11px; object-fit: cover; }
+.booking-detail-name { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.booking-detail-provider { font-size: 13px; color: var(--text-secondary); margin-bottom: 3px; }
+.booking-detail-id { font-size: 11px; color: var(--text-secondary); }
+.booking-detail-status { font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 18px; }
+
+/* Status Tracker */
+.status-tracker { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid rgba(17,27,77,0.08); }
+.status-tracker h3 { font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0 0 18px; }
+.status-steps { display: flex; align-items: flex-start; position: relative; }
+.status-step { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; }
+.step-dot { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; margin-bottom: 7px; z-index: 1; }
+.dot-inner { width: 14px; height: 14px; border-radius: 50%; background: rgba(17,27,77,0.08); border: 2px solid rgba(17,27,77,0.12); }
+.status-step.completed .dot-inner, .status-step.current .dot-inner { background: var(--navy); border-color: var(--navy); }
+.step-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); text-align: center; }
+.status-step.completed .step-label, .status-step.current .step-label { color: var(--text-primary); }
+.step-line { position: absolute; top: 13px; left: 50%; width: 100%; height: 2px; background: rgba(17,27,77,0.10); z-index: 0; }
+.step-line.completed { background: #22C55E; }
+
+/* Booking Info */
+.booking-info-card { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid rgba(17,27,77,0.08); }
+.booking-info-card h3 { font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0 0 14px; }
+.booking-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.info-item { padding: 9px; background: var(--surface-2); border-radius: 8px; border: 1px solid rgba(17,27,77,0.04); }
+.info-label { font-size: 10px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; margin-bottom: 3px; }
+.info-value { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.payment-status.paid { color: #22C55E; }
+.payment-status.pending { color: #FBBF24; }
+.payment-status.refunded { color: #60A5FA; }
+.total-amount { font-size: 15px; color: #60A5FA; }
+
+/* Actions */
+.booking-actions { display: flex; gap: 10px; }
+.chat-btn { flex: 1; background: rgba(96,165,250,0.15); color: #60A5FA; border: none; border-radius: 9px; padding: 11px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.chat-btn:hover { background: rgba(96,165,250,0.25); }
+.cancel-booking-btn { flex: 1; background: none; border: 1px solid rgba(239,68,68,0.3); color: #EF4444; border-radius: 9px; padding: 11px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.cancel-booking-btn:hover { background: rgba(239,68,68,0.08); }
+
+/* Sidebar */
+.booking-detail-sidebar { width: 255px; min-width: 255px; }
+.provider-contact-card, .payment-summary-card { background: var(--surface); border-radius: 14px; padding: 18px; border: 1px solid rgba(17,27,77,0.10); margin-bottom: 14px; }
+.provider-contact-card h3, .payment-summary-card h3 { font-size: 13px; font-weight: 700; color: var(--text-primary); margin: 0 0 12px; }
+.provider-contact-info { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+.provider-contact-info img { width: 46px; height: 46px; border-radius: 9px; object-fit: cover; }
+.provider-contact-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+.provider-contact-phone { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+.call-provider-btn { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; background: rgba(34,197,94,0.15); color: #22C55E; border: none; border-radius: 8px; padding: 10px; font-size: 12px; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+.call-provider-btn:hover { background: rgba(34,197,94,0.25); }
+.payment-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 7px; }
+.payment-total { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: var(--text-primary); border-top: 1px solid rgba(17,27,77,0.08); padding-top: 9px; margin-bottom: 10px; }
+.payment-method-info { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
+.payment-badge { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 7px; }
+.payment-badge.paid { background: rgba(34,197,94,0.12); color: #22C55E; }
+.payment-badge.pending { background: rgba(251,191,36,0.12); color: #FBBF24; }
+.payment-badge.refunded { background: rgba(96,165,250,0.12); color: #60A5FA; }
+.not-found { text-align: center; padding: 60px; font-size: 17px; color: var(--text-secondary); }
+

@@ -1,0 +1,414 @@
+/* ============================================================
+   CityHub Global Animation System
+   ============================================================ */
+
+/* ---------- Scroll-reveal base ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.88);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger delays */
+.delay-1 {
+  transition-delay: 0.08s !important;
+}
+.delay-2 {
+  transition-delay: 0.16s !important;
+}
+.delay-3 {
+  transition-delay: 0.24s !important;
+}
+.delay-4 {
+  transition-delay: 0.32s !important;
+}
+.delay-5 {
+  transition-delay: 0.4s !important;
+}
+.delay-6 {
+  transition-delay: 0.48s !important;
+}
+
+/* ---------- Skeleton loader ---------- */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--text-primary) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Floating / bob ---------- */
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-bob {
+  animation: floatBob 3.5s ease-in-out infinite;
+}
+
+/* ---------- Pulse ring ---------- */
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(26, 115, 232, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(26, 115, 232, 0);
+  }
+}
+.pulse-ring {
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRingRed {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(234, 67, 53, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 67, 53, 0);
+  }
+}
+.pulse-ring-red {
+  animation: pulseRingRed 1.8s ease-out infinite;
+}
+
+/* ---------- Shimmer text ---------- */
+@keyframes shimmerText {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--navy) 0%,
+    var(--warning) 40%,
+    var(--navy) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerText 3s linear infinite;
+}
+
+/* ---------- Bounce in ---------- */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.bounce-in {
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ---------- Slide up fade ---------- */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.slide-up {
+  animation: slideUpFade 0.45s ease forwards;
+}
+
+/* ---------- Card hover lift (global) ---------- */
+.card-hover {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.13) !important;
+}
+
+/* ---------- Image zoom on hover ---------- */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.07);
+}
+
+/* ---------- Ripple button ---------- */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 27, 77, 0.2);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+.ripple-btn:active::after {
+  transform: scale(2.5);
+  opacity: 0;
+  transition: 0s;
+}
+
+/* ---------- Gradient border ---------- */
+.gradient-border {
+  position: relative;
+  background: var(--surface);
+  border-radius: 14px;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    var(--navy),
+    var(--success),
+    var(--info),
+    var(--purple)
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Typewriter cursor ---------- */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.cursor::after {
+  content: "|";
+  animation: blink 1s step-end infinite;
+  color: var(--navy);
+  font-weight: 300;
+}
+
+/* ---------- Notification badge pop ---------- */
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.badge-pop {
+  animation: badgePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ---------- Spin loader ---------- */
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spinLoader 0.8s linear infinite;
+}
+
+/* ---------- Wave underline ---------- */
+.wave-underline {
+  position: relative;
+  display: inline-block;
+}
+.wave-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--navy), var(--warning));
+  border-radius: 2px;
+  transition: width 0.35s ease;
+}
+.wave-underline:hover::after {
+  width: 100%;
+}
+
+/* ---------- Stagger list children ---------- */
+.stagger-list > * {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: slideUpFade 0.4s ease forwards;
+}
+.stagger-list.visible > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.stagger-list.visible > *:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.stagger-list.visible > *:nth-child(3) {
+  animation-delay: 0.19s;
+}
+.stagger-list.visible > *:nth-child(4) {
+  animation-delay: 0.26s;
+}
+.stagger-list.visible > *:nth-child(5) {
+  animation-delay: 0.33s;
+}
+.stagger-list.visible > *:nth-child(6) {
+  animation-delay: 0.4s;
+}
+.stagger-list.visible > *:nth-child(7) {
+  animation-delay: 0.47s;
+}
+.stagger-list.visible > *:nth-child(8) {
+  animation-delay: 0.54s;
+}
+
+/* ---------- Glow effect ---------- */
+@keyframes glowPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px rgba(26, 115, 232, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(26, 115, 232, 0.8));
+  }
+}
+.glow {
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* ---------- Ticker / marquee ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- Progress bar fill ---------- */
+@keyframes progressFill {
+  from {
+    width: 0;
+  }
+}
+.progress-fill {
+  animation: progressFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------- Tilt on hover (CSS only) ---------- */
+.tilt {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+.tilt:hover {
+  transform: perspective(600px) rotateX(3deg) rotateY(-3deg) scale(1.02);
+}
